@@ -87,6 +87,9 @@ async function handleFlagRequest(request, env, countryCode) {
   const headers = new Headers();
   flagObject.writeHttpMetadata(headers); // Copies metadata like Content-Type from R2
   headers.set('etag', flagObject.httpEtag); // Important for caching
+// --- ADD THIS LINE ---
+  // This ensures the browser knows it's an SVG image, regardless of R2 metadata.
+  headers.set('Content-Type', 'image/svg+xml');
 
   return new Response(flagObject.body, {
     headers,
