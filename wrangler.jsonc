@@ -1,0 +1,19 @@
+{
+	// The name of your Worker.
+	"name": "identity-worker",
+	// The entry point for your Worker's code.
+	"main": "src/index.js",
+	// Ensures your Worker runs on a stable version of the Workers runtime.
+	"compatibility_date": "2025-12-01",
+        "account_id": "e00033ac13c2bd3aa63c7873a668eecf",
+	// This section binds your R2 buckets to the Worker.
+	// "r2_buckets" is an array, allowing you to connect multiple buckets.
+	"r2_buckets": [
+		{
+			// "binding" is the variable name you will use in your code (env.FLAGS_BUCKET).
+			"binding": "FLAGS_BUCKET",
+			// "bucket_name" is the actual name of the R2 bucket in your Cloudflare account.
+			"bucket_name": "country-flags"
+		}
+	]
+}
